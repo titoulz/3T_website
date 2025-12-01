@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - 3T</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <script src="cars-data.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        turismo: {
+                            navy: '#1e3a8a',
+                            gold: '#d4af37',
+                            light: '#f8f9fa',
+                            dark: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        .dark .glass-effect {
+            background: rgba(15, 23, 42, 0.95);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-effect shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html"
+                class="text-2xl font-bold tracking-wider text-turismo-navy dark:text-white flex items-center gap-2">
+                <span class="text-3xl text-turismo-navy dark:text-turismo-gold">✦</span> 3T
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html"
+                    class="text-gray-600 hover:text-turismo-gold transition dark:text-gray-300 dark:hover:text-turismo-gold">Accueil</a>
+                <a href="cars.html"
+                    class="text-turismo-navy font-medium hover:text-turismo-gold transition dark:text-white dark:hover:text-turismo-gold">Catalogue</a>
+                <a href="login.html"
+                    class="px-6 py-2 rounded-full border border-turismo-navy text-turismo-navy hover:bg-turismo-navy hover:text-white transition duration-300 dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-turismo-navy">Connexion</a>
+                <button onclick="toggleTheme()"
+                    class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition text-turismo-navy dark:text-white">
+                    <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                    <svg class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex items-center gap-4 md:hidden">
+                <button onclick="toggleTheme()"
+                    class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition text-turismo-navy dark:text-white">
+                    <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                    <svg class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-turismo-navy dark:text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 container mx-auto px-6">
+
+        <!-- Header -->
+        <div class="mb-10 text-center">
+            <h1 class="text-4xl font-bold text-turismo-navy dark:text-white mb-4">Notre Collection</h1>
+            <p class="text-gray-500 dark:text-gray-400 max-w-2xl mx-auto">Explorez notre flotte de véhicules
+                d'exception. Chaque modèle est
+                sélectionné pour offrir une expérience de conduite inoubliable.</p>
+        </div>
+
+        <!-- Advanced Filters -->
+        <div
+            class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6 mb-10 border border-gray-100 dark:border-gray-700">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div>
+                    <label
+                        class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-2">Catégorie</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox"
+                                class="form-checkbox text-turismo-navy rounded border-gray-300 focus:ring-turismo-navy">
+                            <span class="text-sm text-gray-700 dark:text-gray-300">SUV</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox"
+                                class="form-checkbox text-turismo-navy rounded border-gray-300 focus:ring-turismo-navy">
+                            <span class="text-sm text-gray-700 dark:text-gray-300">Sport</span>
+                        </label>
+                        <label class="flex items-center space-x-2 cursor-pointer">
+                            <input type="checkbox"
+                                class="form-checkbox text-turismo-navy rounded border-gray-300 focus:ring-turismo-navy">
+                            <span class="text-sm text-gray-700 dark:text-gray-300">Berline</span>
+                        </label>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-2">Prix /
+                        Mois</label>
+                    <input type="range"
+                        class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-turismo-navy">
+                    <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 mt-2">
+                        <span>0€</span>
+                        <span>5000€+</span>
+                    </div>
+                </div>
+                <div>
+                    <label
+                        class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase mb-2">Motorisation</label>
+                    <select
+                        class="w-full bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white border border-gray-200 rounded-lg px-3 py-2 text-sm text-gray-700 focus:outline-none focus:border-turismo-navy">
+                        <option>Tous</option>
+                        <option>Essence</option>
+                        <option>Hybride</option>
+                        <option>Électrique</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button
+                        class="w-full bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-semibold py-2 px-4 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-600 transition duration-300">
+                        Réinitialiser
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Car Grid -->
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+            <!-- Cars will be injected here by JS -->
+        </div>
+
+        <!-- Pagination -->
+        <div class="mt-12 flex justify-center space-x-2">
+            <button
+                class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center text-gray-500 hover:border-turismo-navy hover:text-turismo-navy transition">
+                &larr;
+            </button>
+            <button
+                class="w-10 h-10 rounded-full bg-turismo-navy text-white flex items-center justify-center font-bold shadow-lg">1</button>
+            <button
+                class="w-10 h-10 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-turismo-navy hover:text-turismo-navy dark:hover:text-white transition">2</button>
+            <button
+                class="w-10 h-10 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-turismo-navy hover:text-turismo-navy dark:hover:text-white transition">3</button>
+            <button
+                class="w-10 h-10 rounded-full border border-gray-300 dark:border-gray-600 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:border-turismo-navy hover:text-turismo-navy dark:hover:text-white transition">
+                &rarr;
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-turismo-dark text-white py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold tracking-wider flex items-center gap-2">
+                        <span class="text-turismo-gold text-3xl">✦</span> 3T
+                    </a>
+                </div>
+                <div class="flex space-x-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition">Mentions légales</a>
+                    <a href="#" class="hover:text-white transition">Confidentialité</a>
+                    <a href="#" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-xs text-gray-600">
+                &copy; 2024 3T. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const carsGrid = document.getElementById('cars-grid');
+
+            carsData.forEach(car => {
+                const cardLink = document.createElement('a');
+                cardLink.href = `car-detail.html?id=${car.id}`;
+                cardLink.className = "block group";
+
+                // Badge logic
+                let badge = '';
+                const fuelBadgeColor = car.specs.fuel === 'Électrique' ? 'text-turismo-navy' : (car.specs.fuel === 'Hybride' ? 'text-green-600' : 'text-turismo-navy');
+                // Only show badge if it's electric, hybrid or specifically marked (like available)
+                if (car.specs.fuel === 'Électrique' || car.specs.fuel === 'Hybride') {
+                    badge = `<div class="absolute top-3 right-3 bg-white/90 backdrop-blur px-2 py-1 rounded text-xs font-bold ${fuelBadgeColor}">${car.specs.fuel}</div>`;
+                }
+                if (car.id === 3) badge = `<div class="absolute top-3 right-3 bg-turismo-gold px-2 py-1 rounded text-xs font-bold text-white">Dispo</div>`;
+
+
+                cardLink.innerHTML = `
+                    <div class="bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700">
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${car.image}" alt="${car.name}"
+                                class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                            ${badge}
+                        </div>
+                        <div class="p-5">
+                            <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-1">${car.name}</h3>
+                            <p class="text-turismo-navy dark:text-turismo-gold font-bold text-lg mb-1">${car.price} <span
+                                    class="text-xs text-gray-400 font-normal">${car.priceUnit}</span></p>
+                            <p class="text-xs font-medium text-green-600 dark:text-green-400 mb-4">250€ économisés grâce à 3T</p>
+                            <div
+                                class="flex justify-between text-xs text-gray-500 dark:text-gray-400 border-t border-gray-100 dark:border-gray-700 pt-3">
+                                <span>${car.specs.power}</span>
+                                <span>${car.specs.transmission === 'Automatique' ? 'Auto' : 'Manuelle'}</span>
+                                <span>${car.specs.seats}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                carsGrid.appendChild(cardLink);
+            });
+        });
+    </script>
+</body>
+
+</html>

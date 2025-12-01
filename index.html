@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3T - Location de Voitures de Luxe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <script src="cars-data.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        turismo: {
+                            navy: '#1e3a8a',
+                            gold: '#d4af37',
+                            light: '#f8f9fa',
+                            dark: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 40px, 0);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .dark .glass-effect {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to right, rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.4));
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 glass-effect shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html"
+                class="text-2xl font-bold tracking-wider text-turismo-navy dark:text-white flex items-center gap-2">
+                <span class="text-3xl text-turismo-navy dark:text-turismo-gold">✦</span> 3T
+            </a>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html"
+                    class="text-turismo-navy font-medium hover:text-turismo-gold transition dark:text-white dark:hover:text-turismo-gold">Accueil</a>
+                <a href="cars.html"
+                    class="text-gray-600 hover:text-turismo-gold transition dark:text-gray-300 dark:hover:text-turismo-gold">Catalogue</a>
+                <a href="login.html"
+                    class="px-6 py-2 rounded-full border border-turismo-navy text-turismo-navy hover:bg-turismo-navy hover:text-white transition duration-300 dark:border-white dark:text-white dark:hover:bg-white dark:hover:text-turismo-navy">Connexion</a>
+                <button onclick="toggleTheme()"
+                    class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition text-turismo-navy dark:text-white">
+                    <!-- Sun Icon -->
+                    <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex items-center gap-4 md:hidden">
+                <button onclick="toggleTheme()"
+                    class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition text-turismo-navy dark:text-white">
+                    <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                        </path>
+                    </svg>
+                    <svg class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                        </path>
+                    </svg>
+                </button>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-turismo-navy dark:text-white focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <video autoplay loop muted playsinline class="w-full h-full object-cover">
+                <source src="assets/Video_de_fond_pour_site_web.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto px-6 text-white pt-20">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6 animate-fade-in-up">
+                    Une nouvelle façon <br />
+                    <span class="text-turismo-gold">de conduire</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-10 text-gray-200 font-light">
+                    Découvrez notre collection exclusive de véhicules de prestige. L'élégance et la performance à portée
+                    de main.
+                </p>
+
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Cars Section -->
+    <section class="py-24 bg-gray-50 dark:bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-bold text-turismo-navy dark:text-white mb-2">Véhicules en vedette</h2>
+                    <p class="text-gray-500 dark:text-gray-400">Sélectionnés pour leur excellence et leur confort.</p>
+                </div>
+                <a href="cars.html"
+                    class="hidden md:flex items-center text-turismo-gold font-semibold hover:text-turismo-navy transition">
+                    Voir tout le catalogue
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </a>
+            </div>
+
+            <div id="featured-cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cars will be injected here by JS -->
+            </div>
+
+            <div class="mt-12 text-center md:hidden">
+                <a href="cars.html"
+                    class="inline-block px-8 py-3 rounded-full border border-gray-300 text-gray-600 font-medium hover:border-turismo-navy hover:text-turismo-navy transition">
+                    Voir tout le catalogue
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-turismo-dark text-white py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" class="text-2xl font-bold tracking-wider flex items-center gap-2">
+                        <span class="text-turismo-gold text-3xl">✦</span> 3T
+                    </a>
+                    <p class="text-gray-400 mt-2 text-sm">L'excellence automobile à votre service.</p>
+                </div>
+                <div class="flex space-x-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-white transition">Mentions légales</a>
+                    <a href="#" class="hover:text-white transition">Confidentialité</a>
+                    <a href="#" class="hover:text-white transition">Contact</a>
+                </div>
+            </div>
+            <div class="mt-8 text-center text-xs text-gray-600">
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const featuredContainer = document.getElementById('featured-cars-grid');
+                        // Display only the first 3 cars
+                        const featuredCars = carsData.slice(0, 3);
+
+                        featuredCars.forEach(car => {
+                            const card = document.createElement('div');
+                            card.className = "group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1";
+
+                            // Determine badge color/text based on car (simplified logic or from data if added)
+                            let badge = '';
+                            if (car.id === 1) badge = `<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-turismo-navy shadow-sm">Électrique</div>`; // Audi R8 is not electric but keeping style? Actually data says fuel: Essence. I'll use fuel from data.
+
+                            // Better badge logic using data
+                            const fuelBadgeColor = car.specs.fuel === 'Électrique' ? 'text-turismo-navy' : (car.specs.fuel === 'Hybride' ? 'text-green-600' : 'text-turismo-navy');
+                            badge = `<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold ${fuelBadgeColor} shadow-sm">${car.specs.fuel}</div>`;
+                            if (car.id === 3) badge = `<div class="absolute top-4 right-4 bg-turismo-gold/90 backdrop-blur px-3 py-1 rounded-full text-xs font-bold text-white shadow-sm">Disponible</div>`;
+
+
+                            card.innerHTML = `
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="${car.image}" alt="${car.name}"
+                            class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700">
+                        ${badge}
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">${car.name}</h3>
+                                <p class="text-sm text-gray-500 dark:text-gray-400">${car.category}</p>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-lg font-bold text-turismo-navy dark:text-turismo-gold">${car.price}</p>
+                                <p class="text-xs text-gray-400">${car.priceUnit}</p>
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-300 mb-6 border-t border-gray-100 dark:border-gray-700 pt-4">
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-turismo-gold" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                ${car.specs.power}
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <svg class="w-4 h-4 text-turismo-gold" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                ${car.specs.acceleration}
+                            </div>
+                        </div>
+                        <button
+                            class="w-full py-3 rounded-lg border-2 border-turismo-navy text-turismo-navy dark:text-white dark:border-white font-semibold hover:bg-turismo-navy hover:text-white dark:hover:bg-white dark:hover:text-turismo-navy transition duration-300">
+                            Réserver
+                        </button>
+                    </div>
+                `;
+                            featuredContainer.appendChild(card);
+                        });
+                    });
+                </script>
+                &copy; 2024 3T. Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

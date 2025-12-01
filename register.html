@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - 3T</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        turismo: {
+                            navy: '#1e3a8a',
+                            gold: '#d4af37',
+                            light: '#f8f9fa',
+                            dark: '#0f172a'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .hero-bg {
+            background-image: url('assets/Image%20coll%C3%A9e%20(3).png');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-gray-50 dark:bg-gray-900 min-h-screen flex items-center justify-center relative overflow-hidden py-12 transition-colors duration-300">
+
+    <!-- Background with overlay -->
+    <div class="absolute inset-0 hero-bg opacity-10"></div>
+    <div
+        class="absolute inset-0 bg-gradient-to-br from-white via-transparent to-turismo-light dark:from-gray-900 dark:to-gray-800">
+    </div>
+
+    <!-- Theme Toggle -->
+    <button onclick="toggleTheme()"
+        class="absolute top-6 right-6 z-50 p-3 rounded-full bg-white/80 dark:bg-gray-800/80 backdrop-blur shadow-lg hover:bg-white dark:hover:bg-gray-700 transition text-turismo-navy dark:text-white">
+        <svg class="w-6 h-6 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+            </path>
+        </svg>
+        <svg class="w-6 h-6 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+    </button>
+
+    <!-- Register Card -->
+    <div
+        class="relative z-10 w-full max-w-lg bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-2xl border border-gray-100 dark:border-gray-700 mx-4 my-8">
+
+        <div class="text-center mb-8">
+            <a href="index.html"
+                class="text-3xl font-bold tracking-wider text-turismo-navy dark:text-white flex items-center justify-center gap-2 mb-2">
+                <span class="text-turismo-gold">✦</span> 3T
+            </a>
+            <p class="text-gray-500 dark:text-gray-400 text-sm">Rejoignez le club exclusif</p>
+        </div>
+
+        <form class="space-y-5">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="firstname"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Prénom</label>
+                    <input type="text" id="firstname"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-turismo-navy focus:border-transparent transition outline-none"
+                        placeholder="Jean">
+                </div>
+                <div>
+                    <label for="lastname"
+                        class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Nom</label>
+                    <input type="text" id="lastname"
+                        class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-turismo-navy focus:border-transparent transition outline-none"
+                        placeholder="Dupont">
+                </div>
+            </div>
+
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Adresse
+                    Email</label>
+                <input type="email" id="email"
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-turismo-navy focus:border-transparent transition outline-none"
+                    placeholder="exemple@email.com">
+            </div>
+
+            <div>
+                <label for="password" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Mot de
+                    passe</label>
+                <input type="password" id="password"
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-turismo-navy focus:border-transparent transition outline-none"
+                    placeholder="••••••••">
+            </div>
+
+            <div>
+                <label for="confirm_password"
+                    class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Confirmer le mot de
+                    passe</label>
+                <input type="password" id="confirm_password"
+                    class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:ring-2 focus:ring-turismo-navy focus:border-transparent transition outline-none"
+                    placeholder="••••••••">
+            </div>
+
+            <div class="flex items-center">
+                <input type="checkbox" id="terms"
+                    class="h-4 w-4 text-turismo-navy focus:ring-turismo-navy border-gray-300 rounded">
+                <label for="terms" class="ml-2 block text-sm text-gray-500 dark:text-gray-400">
+                    J'accepte les <a href="#"
+                        class="text-turismo-navy dark:text-turismo-gold hover:underline">conditions générales</a>
+                </label>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-turismo-navy text-white font-bold py-3 rounded-lg hover:bg-blue-900 transition duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                S'inscrire
+            </button>
+        </form>
+
+        <div class="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+            Déjà membre ?
+            <a href="login.html"
+                class="text-turismo-navy dark:text-turismo-gold font-bold hover:text-turismo-gold dark:hover:text-white transition">Se
+                connecter</a>
+        </div>
+    </div>
+
+</body>
+
+</html>
